@@ -1,0 +1,5 @@
+import{J as u,C as l,y as v,af as g,aR as w,ag as y,w as z,ad as x,H as M,p as S}from"./three-vendor-BFU-rN6z.js";function k(f,{horizon:p=2706534,top:m=463654,stars:n=0}={}){const e=new u;f.add(e);const r={horizon:{value:new l(p)},zenith:{value:new l(m)}},a=new v(new g(1e3,24,12),new w({uniforms:r,side:y,depthWrite:!1,vertexShader:"varying vec3 direction;void main(){direction=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:`uniform vec3 horizon;uniform vec3 zenith;varying vec3 direction;
+  void main(){float h=normalize(direction).y;gl_FragColor=vec4(mix(horizon,zenith,smoothstep(-.12,.6,h)),1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  }`}));if(a.renderOrder=-1e3,e.add(a),n){const o=[];for(let t=0;t<n;t++){const d=t*2.39996,i=.15+t*37%101/125,h=Math.sqrt(1-i*i);o.push(Math.cos(d)*h*980,i*980,Math.sin(d)*h*980)}const s=new z;s.setAttribute("position",new x(o,3));const c=new M(s,new S({color:14477286,size:1.3,transparent:!0,opacity:.55,depthWrite:!1,fog:!1}));c.renderOrder=-999,e.add(c)}return{root:e,setHorizon:o=>r.horizon.value.set(o)}}export{k as c};
