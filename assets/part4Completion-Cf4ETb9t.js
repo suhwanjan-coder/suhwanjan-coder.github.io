@@ -1,1 +1,0 @@
-import{s as o,j as s}from"./campaignParts-DHClUD8T.js";const a=e=>s(e,"part4-complete");function i(e,t){m(e,t)||e.setItem(a(t),JSON.stringify({version:1,completed:!0}))}function m(e,t){return o(e,t,"part4-complete",["tide-gate-depths"]).some(r=>r.completed===!0)}export{m as i,i as m};
