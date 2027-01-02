@@ -1,0 +1,1 @@
+const M=1e3;function s(a=()=>performance.now()){let e=null,n=null;return{reset(){e=null,n=null},advance(u,l,c){const r=a(),t=r-e,o=e===null||n!==l||t>1e3?c:t/1e3;return e=r,n=l,u+Math.max(0,o)}}}export{M,s as c};
